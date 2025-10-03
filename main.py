@@ -18,9 +18,17 @@ def artcode_i(s):
         list: la liste des tuples (caractère, nombre d'occurences)
     """
     
-    # votre code ici
-
-    return [ ]
+    if not s:
+        return []
+    C=[s[0]]
+    O=[1]
+    for k in range(1,len(s)):
+        if s[k]==s[k-1]:
+            O[-1]+=1
+        else:
+            C.append(s[k])
+            O.append(1)  
+    return list(zip(C,O))
 
 
 def artcode_r(s):
@@ -32,8 +40,13 @@ def artcode_r(s):
     Returns:
         list: la liste des tuples (caractère, nombre d'occurences)
     """
-    
-    # votre code ici
+    if not s:
+        return []
+    count=1
+    while count<len(s) and s[count]==s[0]:
+        count+=1
+    return [(s[0], count)] + artcode_r(s[count:])
+
 
     # cas de base
     # recherche nombre de caractères identiques au premier
@@ -46,8 +59,16 @@ def artcode_r(s):
 
 
 def main():
-    print(artcode_i('MMMMaaacXolloMM'))
-    print(artcode_r('MMMMaaacXolloMM'))
+    test_cases=["MMMMaaacXolloMM",
+        "aaabbbcccaaa",
+        "abc",
+        "",
+        "zzzzzzzzzz"]
+    for test in test_cases:
+        print(f"Test: {test}")
+        print("Itératif:", artcode_i(test))
+        print("Récursif:", artcode_r(test))
+        print()    
 
 if __name__ == "__main__":
     main()
